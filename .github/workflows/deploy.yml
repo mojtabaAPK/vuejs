@@ -31,14 +31,14 @@ jobs:
         run: npm ci
 
       - name: Get package name
-        id: package
+        id: packagename
         run: |
           echo "name=$(node -p "require('./package.json').name")" >> $GITHUB_OUTPUT
 
       - name: Build
         run: npm run build
         env:
-          VITE_BASE_PATH: /${{ steps.package.outputs.name }}/
+          VITE_BASE_PATH: /${{ steps.packagename.outputs.name }}/
 
       - name: Create ZIP
         run: zip -r vuejs-build.zip dist
