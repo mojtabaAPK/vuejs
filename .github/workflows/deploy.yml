@@ -1,3 +1,4 @@
+
 name: Build and Deploy Vue App
 
 on:
@@ -15,10 +16,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout
         uses: actions/checkout@v4
-
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -26,9 +25,12 @@ jobs:
           node-version: 24
           cache: npm
 
-
       - name: Install dependencies
         run: npm ci
+
+      - name: Get version
+        id: package
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Build
         run: npm run build
@@ -36,36 +38,39 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
 
       - name: Create ZIP
-        run: zip -r vuejs-build.zip dist
+        run: |
+          zip -r "${{ github.event.repository.name }}_v${{ steps.package.outputs.version }}_build.zip" dist
 
-
-      - name: Get version
-        id: package
-        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
-
-      # ساخت یا آپدیت Release
       - name: Create or Update Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.package.outputs.version }}
           name: Release v${{ steps.package.outputs.version }}
-          files: vuejs-build.zip
+          files: ${{ github.event.repository.name }}_v${{ steps.package.outputs.version }}_build.zip
           generate_release_notes: true
           fail_on_unmatched_files: true
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # تنظیم GitHub Pages
       - name: Setup Pages
+        if: ${{ github.event.repository.visibility == 'public' }}
         uses: actions/configure-pages@v5
 
-      # آپلود نسخه Build شده برای GitHub Pages
       - name: Upload Pages Artifact
+        if: ${{ github.event.repository.visibility == 'public' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
-      # Deploy به GitHub Pages
-      - name: Deploy
+  deploy:
+    if: ${{ github.event.repository.visibility == 'public' }}
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+
+    steps:
+      - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
