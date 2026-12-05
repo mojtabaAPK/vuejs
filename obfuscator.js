@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import javascriptObfuscator from 'javascript-obfuscator';
+import { log } from 'console';
 
 const inputDir = path.join(process.cwd(), 'dist', 'assets');
 

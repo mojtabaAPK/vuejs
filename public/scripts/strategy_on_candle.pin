@@ -1,0 +1,27 @@
+var("b",0)
+b = b + 1
+time = timestamp()
+open = barOpen('history',time)
+close = barClose('history',time)
+high = barHigh('history',time)
+low = barLow('history',time)
+
+long_r = 0.03
+long_g = 0.6
+long_b = 0.51
+
+short_r = 0.95
+short_g = 0.21
+short_b = 0.27
+
+sc_txt = sc_text('ss',time,symbol_name())
+
+if(sc_txt == 'L')
+{
+    plot_text('ssss', time,sc_txt, high, long_r,long_g,long_b)
+}
+
+if(sc_txt == 'S')
+{
+    plot_text('ssss', time,sc_txt, high, short_r,short_g,short_b)
+}

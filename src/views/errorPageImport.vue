@@ -1,15 +1,20 @@
 <template>
-    <h1>
-        this is error internet connection lost
-    </h1>
-    <button @click="reload">reload</button>
+    <div class="size-full flex flex-col">
+        <errorConnect class="size-full"/>
+        <button @click="reload">reload</button>
+    </div>
 </template>
 
 <script>
 
+import errorConnect from '@/components/icons/errorConnect/errorConnect.vue';
+
 export default {
-    methods:{
-        reload(){
+    components:{
+        errorConnect
+    },
+    methods: {
+        reload() {
             console.log("reload")
         }
     }

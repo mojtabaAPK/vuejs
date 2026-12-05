@@ -7,8 +7,10 @@ import {router}         from    '@/pkg/router';
 
 import App from '@/App.vue';
 
-const app = createApp(App);
 
+
+
+const app = createApp(App);
 
 app.config.globalProperties.console = console;
 app.config.globalProperties.alert = (msg)=>{alert(msg)};

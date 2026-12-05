@@ -11,15 +11,15 @@
 @reference "#css";
 .menu-item {
     @apply relative z-1 flex items-center justify-center;
-    @apply transition-all duration-300;
-    @apply text-base btn btn-ghost;
-    @apply h-11 px-3 py-0;
+    
+    @apply text-base;
+    @apply px-3 py-3 h-min;
 	@apply rounded-none;
-    @apply active-link:border-b-neutral-content! border-0 border-b-4!;
+	@apply after:content-none;
+    
+	@apply active-link:border-b-neutral-content! border-0 border-b-4!;
 }
-.menu-item:hover ,.menu-item:focus {
-    anchor-name: --hover-item;
-}
+
 
 </style>
 
@@ -35,7 +35,7 @@ export default {
 			links: {
 				//text:to_link_name
 				test: "test",
-				chart: "chart",
+				chart:'chart'
 			},
 		};
 	},

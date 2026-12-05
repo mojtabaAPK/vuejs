@@ -16,10 +16,9 @@ export default {
 
 </script>
 
-
 <style scoped>
 
-@reference "@/assets/styles/style.css";
+@reference "#css";
 
 .loading-page {
     @apply absolute top-0 left-0 right-0 bottom-0;

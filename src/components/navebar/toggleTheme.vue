@@ -1,5 +1,5 @@
 <template>
-    <label class="swap swap-rotate mr-3 btn-ghost btn-circle size-10">
+    <label class="swap swap-rotate btn-ghost btn-circle size-10">
 
         <input type="checkbox" v-model="toggle" />
 

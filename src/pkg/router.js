@@ -1,65 +1,89 @@
-import { createRouter,createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 
 import errorPageImport from '@/views/errorPageImport.vue';
 
+/*
+|--------------------------------------------------------------------------
+| View Loader
+|--------------------------------------------------------------------------
+*/
+
+const loadView = (loader) => async () => {
+    try {
+        return (await loader()).default;
+    } catch (e) {
+        console.error('Failed to load view:', e);
+        return errorPageImport;
+    }
+};
+
+/*
+|--------------------------------------------------------------------------
+| Routes
+|--------------------------------------------------------------------------
+*/
+
 const routes = [
-    { 
-        path: '/',
-        name:'home', 
-        component: async () => { try {
-            const ml = await import('@/views/home.vue');
-            return ml;
-        } catch (e) {
-            console.log(e);
-            return errorPageImport;
-        }}
+    {
+        path            : '/',
+        name            : 'home',
+        component        : loadView(() => import('@/views/home.vue'))
     },
-
-    { 
-        path: '/test',
-        name:'test', 
-        component: async () => { try {
-            const ml = await import('@/views/test.vue');
-            return ml;
-        } catch (e) {
-            console.log(e);
-            return errorPageImport;
-        }}
+    {
+        path            : '/test',
+        name            : 'test',
+        component        : loadView(() => import('@/views/test.vue'))
     },
-
-    { 
-        path: '/chart',
-        name:'chart', 
-        component: async () => { try {
-            const ml = await import('@/views/chart.vue');
-            return ml;
-        } catch (e) {
-            console.log(e);
-            return errorPageImport;
-        }}
-    },
+    {
+        path            : '/chart',
+        name            : 'chart',
+        component        : loadView(() => import('@/views/chart.vue'))
+    }
 ];
 
+/*
+|--------------------------------------------------------------------------
+| Router
+|--------------------------------------------------------------------------
+*/
+
 const router = createRouter({
-    history: createWebHistory(
-        import.meta.env.PROD ? '/vuejs/' : '/'
-    ),
-    routes:routes
-})
+    history : createWebHistory(import.meta.env.BASE_URL),
+    routes
+});
 
-router.onError((e,to,from)=>{
-    console.log("errrrrrrrrr",e,from,to);
-})
+/*
+|--------------------------------------------------------------------------
+| Error Handling
+|--------------------------------------------------------------------------
+*/
 
-router.beforeEach((to,from,next)=>{
+router.onError((e, to, from) => {
+    console.error('Router Error:', e, {
+        from,
+        to
+    });
+});
+
+/*
+|--------------------------------------------------------------------------
+| Navigation Guards
+|--------------------------------------------------------------------------
+*/
+
+router.beforeEach((to, from) => {
     document.showLoading();
     document.hideAllDropDown();
-    next();
-})
+});
 
-router.beforeResolve((to,from,next)=>{
+router.beforeResolve((to, from) => {
     document.hideLoading();
-    next();
-})
+});
 
-export {router};
+/*
+|--------------------------------------------------------------------------
+| Export
+|--------------------------------------------------------------------------
+*/
+
+export { router };

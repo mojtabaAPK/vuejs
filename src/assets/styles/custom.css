@@ -1,8 +1,14 @@
 @theme {
 	--color-mainCyan: var(--color-base-content);
-	--color-chartBG: var(--color-base-100);
 	--flex-full:12;
+	--color-chartBG: oklch(0.17 0 0);
+	--color-bearish: oklch(0.63 0.22 22.69);
+	--color-bearish-content:oklch(0 0 -1 / 1);
+	--color-bullish: oklch(0.61 0.11 176.84);
+	--color-bullish-content:oklch(1 0 0);
 	--stroke-width-4:4px;
+	--stroke-width-7:7px;
+	--stroke-width-10:10px;
 	--animation-duration-100:100ms;
 	--animation-duration-200:200ms;
 	--animation-duration-250:250ms;
@@ -12,6 +18,7 @@
 	--animation-duration-600:600ms;
 	--animation-duration-800:800ms;
 	--animation-duration-1000:1000ms;
+	--gap-1px:1px;
 }
 
 @utility animation-* {
@@ -37,7 +44,6 @@
 @utility h-revert {
 	height:revert;
 }
-
 
 @utility swap {
 	@apply items-center;
@@ -72,19 +78,34 @@
 }
 @utility btn {
 	outline: none;
+
 	@apply h-auto;
-	@apply transition-[background,border,text] duration-300;
 	@apply shadow-[none];
+	@apply disabled:pointer-events-auto;
+	@apply transition-[background,border,text] duration-300;
 	&:focus-visible{
 		outline: none;
 		outline-width: 0;
-		@apply bg-base-content/10;
-		@apply dracula:bg-base-content/10;
 	}
-	&:hover{
-		@apply bg-base-content/10;
-		@apply dracula:bg-base-content/10;
+}
+
+
+
+@utility btn-color-* {
+    --btn-color: --value(--color-*);
+	--btn-fg:--value(--color-*-content);
+}
+
+
+@utility megamenu {
+	outline: none;
+	.megamenu-active{
+		--color-mix-value: 10%;
+		background-color: color-mix(in oklab, var(--color-base-content) var(--color-mix-value), transparent);
+		@apply dracula:[--color-mix-value:25%];
 	}
+	
+	
 }
 
 @custom-variant active-link {
@@ -92,7 +113,6 @@
 		@slot;
 	}
 }
-
 
 @custom-variant dracula {
 	&:where([data-theme=dracula], [data-theme=dracula] *) {

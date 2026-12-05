@@ -1,28 +1,45 @@
 {
-	"name": "flow_chart_programming",
-	"private": true,
-	"version": "1.0.0",
-	"type": "module",
-	"imports": {
-		"#css": "./src/assets/styles/style.css"
-	},
-	"scripts": {
-		"dev": "vite",
-		"build": "vite build",
-		"preview": "vite preview"
-	},
-	"dependencies": {
-		"@tailwindcss/postcss": "^4.2.0",
-		"@tailwindcss/vite": "^4.0.13",
-		"postcss": "^8.5.6",
-		"vue": "^3.5.13",
-		"vue-router": "^4.5.0"
-	},
-	"devDependencies": {
-		"@vitejs/plugin-vue": "^5.2.1",
-		"daisyui": "^5.7.13",
-		"gh-pages": "^6.3.0",
-		"tailwindcss": "^4.2.0",
-		"vite": "^6.2.0"
-	}
+  "name": "vuejs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#css": "./src/assets/styles/style.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "obfuscator": "node obfuscator.js"
+  },
+  "dependencies": {
+    "@msgpack/msgpack": "^3.1.3",
+    "body-scroll-freezer": "^1.0.5",
+
+    "css-element-queries": "^1.2.3",
+
+    "hammer-directive-vue": "^1.2.5",
+    "hammerjs": "^2.0.8",
+    "mitt": "^3.0.1",
+
+    "uuid": "^14.0.1",
+    "vue": "^3.5.42",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "daisyui": "^5.8.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.2.2",
+    "vite-plugin-vue-devtools": "^8.2.1"
+  },
+  "allowScripts": {
+    "core-js@2.6.12": true,
+    "esbuild@0.25.1": true,
+    "@parcel/watcher@2.5.6": true
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
 }

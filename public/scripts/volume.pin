@@ -1,0 +1,15 @@
+
+time = timestamp()
+
+open = barOpen('history',time)
+close = barClose('history',time)
+high = barHigh('history',time)
+low = barLow('history',time)
+
+vol = barVolume('history',time)
+
+if(open>close){
+    plot_volume('vol',time,vol,'red')
+}else{
+    plot_volume('vol',time,vol,'green')
+}

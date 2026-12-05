@@ -1,3 +1,9 @@
+import { encode, decode } from "@msgpack/msgpack";
+import mitt from "mitt";
+import { v4 as uuidv4 } from 'uuid';
+
+document.uuidv4 = uuidv4();
+document.event = mitt();
 
 if (!String.prototype.format) {
     String.prototype.format = function () {
@@ -8,6 +14,29 @@ if (!String.prototype.format) {
     };
 };
 
+if (!document.__proto__.request) {
+    document.__proto__.request = (url, onSuccess, onError, body={}, method="POST") => {
+        const option = {
+            method:method,
+            headers: {
+                "Content-Type": "application/json",
+            },
+            
+        };
+        if(method=='POST')
+        {
+            
+        }
+        return fetch(
+            url,
+            option
+        )
+        .then(r => r.arrayBuffer())
+        .then(buffer => decode(new Uint8Array(buffer)))
+        .then(onSuccess)
+        .catch(onError);
+    }
+}
 
 if (!document.__proto__.sleep) {
     document.__proto__.sleep = (ms) => {
@@ -37,13 +66,11 @@ if (!document.__proto__.setTheme) {
     }
 }
 
-if (!document.documentElement.hasAttribute("data-theme")) {
-    document.setTheme(localStorage.getItem("theme"));
-}
-
+document.setTheme(document.getTheme() || 'light');
 
 if (!document.__proto__.showLoading) {
     const showLoading = new Event("showLoading");
+    
     document.__proto__.showLoading = () => {
         document.dispatchEvent(showLoading);
     }
@@ -73,9 +100,6 @@ if (!document.__proto__.hideAllDropDown) {
     }
 }
 
-if (!document.__proto__.kline) {
-    document.__proto__.kline = {};
-}
 
 Storage.prototype.setObject = function (key, value) {
     this.setItem(key, JSON.stringify(value));

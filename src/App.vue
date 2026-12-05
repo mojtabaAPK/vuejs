@@ -32,7 +32,8 @@ export default {
     },
     mounted() {
 
-        document.addEventListener("showLoading",async () => {
+        document.addEventListener("showLoading",async (e) => {
+            
             this.mainLoading = true;
         });
 
@@ -41,16 +42,16 @@ export default {
             this.mainLoading = false;
         });
 
-        document.setTheme(document.getTheme()||'light');
+        document.setTheme(document.getTheme());
     }
 }
 
 </script>
 
-<style scoped>
-    @reference "@/assets/styles/style.css";
+<style>
+    @reference "#css";
     .holder {
-        @apply relative bg-base-100 overflow-auto;
+        @apply relative overflow-auto;
         @apply transition-all duration-300;
         @apply flex-[1_1_1px]
     }

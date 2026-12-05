@@ -1,28 +1,28 @@
 <template>
 
-        <svg width="16" height="16" viewBox="0 0 20 20" preserveAspectRatio="none">
-            <path stroke="currentColor" fill="none" d="M0 20 L10 0 L20 20" class="item" v-bind="{top,right,left,bottom}" />
-        </svg>
+<svg viewBox="0 0 15 15" width="15" height="15">
+    <path v-bind="{up,right,left,down}" class="item" fill="currentColor" d="M3.5 5.58c.24-.28.65-.3.92-.07L7.5 8.14l3.08-2.63a.65.65 0 1 1 .84.98L7.5 9.86 3.58 6.49a.65.65 0 0 1-.07-.91z"></path>
+</svg>
 
 </template>
 
-<style scoped>
+<style>
 
 .item {
     &[left]{
-        @apply -rotate-90 origin-center;
-    }
-
-    &[right]{
         @apply rotate-90 origin-center;
     }
 
-    &[top]{
-        @apply rotate-0 origin-center;
+    &[right]{
+        @apply -rotate-90 origin-center;
     }
 
-    &[bottom]{
+    &[up]{
         @apply rotate-180 origin-center;
+    }
+
+    &[down]{
+        @apply rotate-0 origin-center;
     }
 }
 
@@ -32,10 +32,10 @@
 
 export default {
     props:{
-        top:false,
+        up:false,
+        down:false,
         right:false,
         left:false,
-        bottom:false,
     }
 }
 
