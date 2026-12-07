@@ -25,12 +25,77 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Get Repository Variables
+        id: vars
+        env:
+          REPO: ${{ github.repository }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.ref_name }}
+          DESCRIPTION: ${{ github.event.repository.description }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "repository=$REPO" >> "$GITHUB_OUTPUT"
+          echo "repository_name=$REPO_NAME" >> "$GITHUB_OUTPUT"
+          echo "owner=$OWNER" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Generate README
+        env:
+          REPO: ${{ github.repository }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.ref_name }}
+          VERSION: ${{ steps.vars.outputs.version }}
+          DESCRIPTION: ${{ github.event.repository.description }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          template = Path("README.template.md")
+          output = Path("README.md")
+
+          if not template.exists():
+              print("README.template.md not found; skipping.")
+              raise SystemExit(0)
+
+          text = template.read_text(encoding="utf-8")
+
+          variables = {
+              "@@repoName": os.environ["REPO_NAME"],
+              "@@repositoryName": os.environ["REPO"],
+              "@@repository": os.environ["REPO"],
+              "@@repositoryUrl": f"https://github.com/{os.environ['REPO']}",
+              "@@repositoryOwner": os.environ["OWNER"],
+              "@@repositoryOwnerUrl": f"https://github.com/{os.environ['OWNER']}",
+              "@@version": os.environ["VERSION"],
+              "@@repositoryDescription": os.environ.get("DESCRIPTION") or "",
+              "@@branch": os.environ["BRANCH"],
+          }
+
+          for key, value in variables.items():
+              text = text.replace(key, value)
+
+          output.write_text(text, encoding="utf-8")
+          print("README.md generated successfully.")
+          PY
+
+      - name: Commit README Update
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Update generated README"
+            git push
+          else
+            echo "README unchanged."
+          fi
+
       - name: Install dependencies
         run: npm ci
-
-      - name: Get version
-        id: package
-        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Build
         run: npm run build
@@ -39,14 +104,14 @@ jobs:
 
       - name: Create ZIP
         run: |
-          zip -r "${{ github.event.repository.name }}_v${{ steps.package.outputs.version }}_build.zip" dist
+          zip -r "${{ github.event.repository.name }}_v${{ steps.vars.outputs.version }}_build.zip" dist
 
       - name: Create or Update Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.package.outputs.version }}
-          name: Release v${{ steps.package.outputs.version }}
-          files: ${{ github.event.repository.name }}_v${{ steps.package.outputs.version }}_build.zip
+          tag_name: v${{ steps.vars.outputs.version }}
+          name: Release v${{ steps.vars.outputs.version }}
+          files: ${{ github.event.repository.name }}_v${{ steps.vars.outputs.version }}_build.zip
           generate_release_notes: true
           fail_on_unmatched_files: true
           overwrite_files: true
