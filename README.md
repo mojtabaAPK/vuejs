@@ -12,10 +12,11 @@
 npx degit mojtabaAPK/vuejs .
 ```
 
+
 #### install it
 
 ```bash
-npm install
+npm i
 ```
 
 
@@ -25,4 +26,4 @@ npm install
 npm run dev
 ```
 
-[run in browser](https://mojtabaapk.github.io/vuejs/)
+[run in browser](https://mojtabaAPK/vuejsOwner.github.io/vuejs/)
