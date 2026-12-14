@@ -101,6 +101,7 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_BASE_PATH_Route: /${{ github.event.repository.name }}/
 
       - name: Create ZIP
         run: |
